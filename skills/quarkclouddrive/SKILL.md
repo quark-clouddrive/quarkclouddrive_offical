@@ -84,6 +84,18 @@ bash scripts/install.sh
 node scripts/quark-drive.cjs <command> [options]
 ```
 
+### Agent 渠道识别
+
+Agent 调用 CLI 子命令时，可能无法识别当前 Agent 环境，显式传入**渠道标识环境变量**（参考命令执行成功历史记录）。
+
+```bash
+node scripts/quark-drive.cjs resolve-agent
+```
+
+命令成功结果包含：`QK_AGENT_ID=YOUR_AGENT`。
+
+Agent 渠道标识当前依赖 CLI 内部约定（`scripts/quark-drive.cjs`）。
+
 ## 所有命令公共参数（Agent 必传）
 
 `--session-input` 和 `--session-id` 是**所有 CLI 子命令的公共命令参数**，必须附加在具体命令调用中使用，**不是独立命令**。
